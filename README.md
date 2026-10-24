@@ -25,11 +25,11 @@ Master's thesis research prototype targeting bidirectional communication between
 ## Technology Stack Currently in Use
 
 - **Android Application (`android/`):**
-  - Language: Kotlin `2.1.10`
+  - Language: Kotlin `2.2.10`
   - UI Toolkit: Jetpack Compose (BOM `2025.02.00`) & Material 3
   - Architecture: Single-module (`:app`), feature-first package organisation, Unidirectional Data Flow (`ViewModel` + `StateFlow`)
-  - Build System: Gradle `8.11.1` (Kotlin DSL + `gradle/libs.versions.toml`)
-  - SDK Levels: `minSdk = 31`, `targetSdk = 35`, `compileSdk = 35`
+  - Build System: Gradle `9.6.0` with AGP `9.4.1` (Kotlin DSL + `gradle/libs.versions.toml`)
+  - SDK Levels: `minSdk = 31`, `targetSdk = 37`, `compileSdk = 37`
 - **AI / Python (`ai/`):**
   - Scheduled for Phase 3 (MediaPipe landmark extraction & spatio-temporal sequence modeling inside `ai/.venv`).
 
