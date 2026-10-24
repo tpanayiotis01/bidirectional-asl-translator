@@ -1,0 +1,69 @@
+# ==========================================
+# MCP, Environment & Secrets (NEVER COMMIT)
+# ==========================================
+.env
+.env.*
+!.env.example
+.agents/
+mcp_config.json
+*.jks
+*.keystore
+google-services.json
+secrets.properties
+
+# ==========================================
+# Android / Gradle / Android Studio
+# ==========================================
+android/.gradle/
+android/build/
+android/*/build/
+android/local.properties
+android/.idea/
+android/*.iml
+android/.cxx/
+android/captures/
+android/.externalNativeBuild/
+android/.navigation/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# ==========================================
+# Python / AI Virtual Environment & Artifacts
+# ==========================================
+ai/.venv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Datasets, Checkpoints & Large Model Exports (until explicitly tracked)
+ai/data/
+ai/datasets/
+ai/checkpoints/
+ai/runs/
+ai/logs/
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.keras
+*.onnx
+*.pb
+
+# ==========================================
+# OS & Editor Files
+# ==========================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*.swp
+*.swo
+node_modules/
