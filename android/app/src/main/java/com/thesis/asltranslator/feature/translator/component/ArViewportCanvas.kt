@@ -149,7 +149,7 @@ fun ArViewportCanvas(
                 animPhase = animPhase,
                 modifier = Modifier
                     .align(Alignment.TopCenter)
-                    .padding(top = 118.dp)
+                    .padding(top = 154.dp, start = 20.dp, end = 20.dp)
             )
         }
     }
