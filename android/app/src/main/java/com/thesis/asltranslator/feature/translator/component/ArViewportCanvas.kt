@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.unit.dp
 import com.thesis.asltranslator.core.designsystem.theme.ElectricCyan
 import com.thesis.asltranslator.core.designsystem.theme.SpeechBlue
+import com.thesis.asltranslator.core.designsystem.theme.WarningAmber
 import com.thesis.asltranslator.feature.translator.TranslatorUiEvent
 import com.thesis.asltranslator.feature.translator.TranslatorUiState
 
@@ -24,13 +25,21 @@ fun ArViewportCanvas(
 ) {
     Box(modifier = modifier.fillMaxSize()) {
         Canvas(modifier = Modifier.fillMaxSize()) {
-            drawCameraFeedBackdrop(isDarkTheme = uiState.isDarkTheme)
+            drawCameraFeedBackdrop(
+                isDarkTheme = uiState.isDarkTheme,
+                isTorchEnabled = uiState.isTorchEnabled,
+                isFrontCamera = uiState.isFrontCamera
+            )
             drawViewfinderReticle(accentColor = ElectricCyan)
         }
     }
 }
 
-private fun DrawScope.drawCameraFeedBackdrop(isDarkTheme: Boolean) {
+private fun DrawScope.drawCameraFeedBackdrop(
+    isDarkTheme: Boolean,
+    isTorchEnabled: Boolean,
+    isFrontCamera: Boolean
+) {
     val topColor = if (isDarkTheme) Color(0xFF0A0F18) else Color(0xFFDCE6F2)
     val midColor = if (isDarkTheme) Color(0xFF101926) else Color(0xFFE9F0F8)
     val bottomColor = if (isDarkTheme) Color(0xFF090C12) else Color(0xFFD2DFEE)
@@ -57,6 +66,23 @@ private fun DrawScope.drawCameraFeedBackdrop(isDarkTheme: Boolean) {
     while (y < size.height) {
         drawLine(gridColor, Offset(0f, y), Offset(size.width, y), 1f)
         y += step
+    }
+
+    // Flash/Torch illumination when active on rear camera
+    if (isTorchEnabled && !isFrontCamera) {
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(
+                    WarningAmber.copy(alpha = 0.18f),
+                    ElectricCyan.copy(alpha = 0.05f),
+                    Color.Transparent
+                ),
+                center = Offset(size.width * 0.5f, size.height * 0.40f),
+                radius = size.minDimension * 0.65f
+            ),
+            radius = size.minDimension * 0.65f,
+            center = Offset(size.width * 0.5f, size.height * 0.40f)
+        )
     }
 }
 

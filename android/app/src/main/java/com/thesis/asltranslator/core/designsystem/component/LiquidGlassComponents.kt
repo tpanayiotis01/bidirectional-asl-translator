@@ -1,6 +1,11 @@
 package com.thesis.asltranslator.core.designsystem.component
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -10,10 +15,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,9 +30,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -72,6 +85,108 @@ fun LiquidGlassCard(
             .padding(contentPadding),
         content = content
     )
+}
+
+@Composable
+fun GlassIconButton(
+    icon: ImageVector,
+    contentDesc: String,
+    onClick: () -> Unit,
+    isDarkTheme: Boolean,
+    modifier: Modifier = Modifier,
+    isActive: Boolean = false,
+    activeTint: Color = ElectricCyan
+) {
+    val bgColor by animateColorAsState(
+        targetValue = when {
+            isActive && isDarkTheme -> activeTint.copy(alpha = 0.22f)
+            isActive && !isDarkTheme -> activeTint.copy(alpha = 0.18f)
+            isDarkTheme -> ObsidianGlassFill
+            else -> CeramicGlassFill
+        },
+        label = "glassBtnBg"
+    )
+    val borderColor = when {
+        isActive -> activeTint.copy(alpha = 0.75f)
+        isDarkTheme -> ObsidianGlassBorderLight
+        else -> CeramicGlassBorderDim
+    }
+    val iconTint = when {
+        isActive -> activeTint
+        else -> MaterialTheme.colorScheme.onSurface
+    }
+
+    Box(
+        modifier = modifier
+            .size(42.dp)
+            .clip(CircleShape)
+            .background(bgColor)
+            .border(1.dp, borderColor, CircleShape)
+            .semantics { contentDescription = contentDesc }
+            .clickable(role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = iconTint,
+            modifier = Modifier.size(20.dp)
+        )
+    }
+}
+
+@Composable
+fun StatusPill(
+    label: String,
+    telemetryText: String,
+    indicatorColor: Color,
+    isDarkTheme: Boolean,
+    modifier: Modifier = Modifier
+) {
+    val infiniteTransition = rememberInfiniteTransition(label = "statusPulse")
+    val pulseScale by infiniteTransition.animateFloat(
+        initialValue = 0.85f,
+        targetValue = 1.2f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1100),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "dotScale"
+    )
+
+    val fillColor = if (isDarkTheme) ObsidianGlassFill else CeramicGlassFill
+    val borderColor = if (isDarkTheme) ObsidianGlassBorderLight else CeramicGlassBorderDim
+
+    Row(
+        modifier = modifier
+            .clip(CircleShape)
+            .background(fillColor)
+            .border(1.dp, borderColor, CircleShape)
+            .padding(horizontal = 14.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(
+            modifier = Modifier
+                .size(8.dp)
+                .scale(pulseScale)
+                .clip(CircleShape)
+                .background(indicatorColor)
+        )
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurface
+        )
+        if (telemetryText.isNotEmpty()) {
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(
+                text = "• $telemetryText",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
 }
 
 @Composable

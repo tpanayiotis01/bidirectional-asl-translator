@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -22,9 +23,11 @@ import com.thesis.asltranslator.core.designsystem.component.DirectionSegmentedSw
 import com.thesis.asltranslator.core.designsystem.component.LiquidGlassCard
 import com.thesis.asltranslator.core.designsystem.theme.AslTranslatorTheme
 import com.thesis.asltranslator.core.model.TranslationDirection
+import com.thesis.asltranslator.feature.settings.SettingsBottomSheet
 import com.thesis.asltranslator.feature.translator.component.ArViewportCanvas
 import com.thesis.asltranslator.feature.translator.component.SignToTextHudContent
 import com.thesis.asltranslator.feature.translator.component.TextToSignHudContent
+import com.thesis.asltranslator.feature.translator.component.TopMinimalChrome
 
 @Composable
 fun TranslatorScreen(
@@ -44,7 +47,16 @@ fun TranslatorScreen(
             modifier = Modifier.fillMaxSize()
         )
 
-        // 2. Bottom Controls — Direction Switcher & Translation / Text Box
+        // 2. Top Controls Chrome (Status pill + Flash + Flip Camera + Settings)
+        TopMinimalChrome(
+            uiState = uiState,
+            onEvent = onEvent,
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .statusBarsPadding()
+        )
+
+        // 3. Bottom Controls — Direction Switcher & Translation / Text Box
         Column(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
@@ -86,6 +98,14 @@ fun TranslatorScreen(
                     }
                 }
             }
+        }
+
+        // 4. Modal Settings Sheet
+        if (uiState.isSettingsOpen) {
+            SettingsBottomSheet(
+                uiState = uiState,
+                onEvent = onEvent
+            )
         }
     }
 }
