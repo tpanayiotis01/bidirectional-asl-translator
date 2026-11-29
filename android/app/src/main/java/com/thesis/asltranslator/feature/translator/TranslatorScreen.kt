@@ -1,5 +1,6 @@
 package com.thesis.asltranslator.feature.translator
 
+import android.graphics.Bitmap
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -33,7 +34,8 @@ import com.thesis.asltranslator.feature.translator.component.TopMinimalChrome
 fun TranslatorScreen(
     uiState: TranslatorUiState,
     onEvent: (TranslatorUiEvent) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onAnalyzeFrame: (Bitmap) -> Unit = {}
 ) {
     Box(
         modifier = modifier
@@ -43,7 +45,7 @@ fun TranslatorScreen(
         // 1. AR Viewfinder / Camera Backdrop
         ArViewportCanvas(
             uiState = uiState,
-            onEvent = onEvent,
+            onAnalyzeFrame = onAnalyzeFrame,
             modifier = Modifier.fillMaxSize()
         )
 

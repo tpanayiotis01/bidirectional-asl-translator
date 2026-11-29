@@ -45,10 +45,11 @@ __pycache__/
 .ruff_cache/
 .ipynb_checkpoints/
 
-# Datasets, Checkpoints & Large Model Exports (until explicitly tracked)
+# Datasets, Checkpoints & Large Model Exports (keep Android runtime assets tracked)
 ai/data/
 ai/datasets/
 ai/checkpoints/
+ai/models/
 ai/runs/
 ai/logs/
 *.pt
@@ -58,6 +59,7 @@ ai/logs/
 *.keras
 *.onnx
 *.pb
+!android/app/src/main/assets/*.onnx
 
 # ==========================================
 # OS & Editor Files
